@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "LedgerBank",
+    "slug": "ledgerbank",
+    "version": "1.0.0",
+    "android": {
+      "package": "com.portfolio.ledgerbank"
+    },
+    "ios": {
+      "bundleIdentifier": "com.portfolio.ledgerbank"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE TABLE tenants(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),name text NOT NULL);
+CREATE TABLE users(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),tenant_id uuid NOT NULL REFERENCES tenants(id),email text UNIQUE NOT NULL,password_hash text NOT NULL,role text NOT NULL CHECK(role IN ('ADMIN','MEMBER','REVIEWER')));
+CREATE TABLE audit(id bigserial PRIMARY KEY,tenant_id uuid NOT NULL REFERENCES tenants(id),actor_id uuid NOT NULL REFERENCES users(id),action text NOT NULL,details jsonb NOT NULL DEFAULT '{}',created_at timestamptz DEFAULT now());
+CREATE TABLE accounts(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),tenant_id uuid NOT NULL REFERENCES tenants(id),name text NOT NULL,balance bigint NOT NULL DEFAULT 0,system boolean NOT NULL DEFAULT false, CHECK(system OR balance>=0), UNIQUE(tenant_id,id));
+CREATE UNIQUE INDEX funding_account ON accounts(tenant_id) WHERE system;
+CREATE TABLE transfers(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),tenant_id uuid NOT NULL REFERENCES tenants(id),request_key text NOT NULL,from_id uuid NOT NULL,to_id uuid NOT NULL,amount bigint NOT NULL CHECK(amount>0),created_at timestamptz NOT NULL DEFAULT now(),UNIQUE(tenant_id,request_key),FOREIGN KEY(tenant_id,from_id) REFERENCES accounts(tenant_id,id),FOREIGN KEY(tenant_id,to_id) REFERENCES accounts(tenant_id,id),CHECK(from_id<>to_id));
+CREATE TABLE postings(id bigserial PRIMARY KEY,transfer_id uuid NOT NULL REFERENCES transfers(id),account_id uuid NOT NULL REFERENCES accounts(id),delta bigint NOT NULL CHECK(delta<>0),UNIQUE(transfer_id,account_id));
+CREATE INDEX ON postings(account_id);
+CREATE TABLE outbox(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),tenant_id uuid NOT NULL REFERENCES tenants(id),payload jsonb NOT NULL,published_at timestamptz,created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE received_events(id uuid PRIMARY KEY,tenant_id uuid NOT NULL REFERENCES tenants(id),payload jsonb NOT NULL,received_at timestamptz DEFAULT now());

@@ -121,19 +121,19 @@ Register a workspace and create Alice and Bob accounts. Fund Alice with 2000000 
 
 **API reference** (all routes under `/api`; protected routes require a bearer token).
 
-| Method | Path |
-| --- | --- |
-| GET | `/health` |
-| POST | `/register` |
-| POST | `/login` |
-| GET | `/accounts` |
-| POST | `/accounts` |
-| POST | `/funding` |
-| POST | `/transfers` |
-| GET | `/transfers` |
-| GET | `/accounts/:id/ledger` |
-| GET | `/reconciliation` |
-| GET | `/events` |
+| Method | Path                   |
+| ------ | ---------------------- |
+| GET    | `/health`              |
+| POST   | `/register`            |
+| POST   | `/login`               |
+| GET    | `/accounts`            |
+| POST   | `/accounts`            |
+| POST   | `/funding`             |
+| POST   | `/transfers`           |
+| GET    | `/transfers`           |
+| GET    | `/accounts/:id/ledger` |
+| GET    | `/reconciliation`      |
+| GET    | `/events`              |
 
 ## 🧪 <a id="testing"></a>Testing
 
@@ -152,16 +152,6 @@ Host the NestJS API and its backing services on a Docker VPS or a compatible man
 
 For Vercel, select `web` as the project root and set `API_INTERNAL_URL` to the public HTTPS API **origin**, without `/api`. The existing Next.js rewrite adds `/api` automatically. Set the backend `CORS_ORIGINS` to the appropriate web origins.
 For Expo builds, set `EXPO_PUBLIC_API_URL` to the HTTPS API base including `/api`.
-
-## 🚧 <a id="project-status"></a>Project Status
-
-Simulated money only. Workspace administrators manage all accounts; customer-level account ownership, KYC, MFA and real payment integrations are not included. Kafka uses one local broker; high availability is not demonstrated.
-
-Full dependency-backed builds and end-to-end deployment were not verified during initial assembly. Run the tests and validate the deployed flows before treating this as a public demo.
-
-## 🖼️ <a id="assets"></a>Assets
-
-The hero image is a conceptual product illustration, not a captured application screenshot. Place the previously generated `ledgerbank_dark_fintech_dashboard.png` in `assets/readme/` in the repository. Replace it with real screenshots when available.
 
 ## 👨‍💻 <a id="author"></a>Author
 
